@@ -108,6 +108,28 @@ MyOwnAI/
 | Tests | `python -m pytest -q` |
 | Export for another PC | `python scripts/export_checkpoint.py --checkpoint artifacts/model.pt` |
 
+### Current local checkpoint (GPU-trained)
+
+`artifacts/model.pt` is the model produced by `notebooks/kaggle_train.ipynb` on a
+Kaggle **Tesla T4** from three public-domain Project Gutenberg books (Pride and
+Prejudice, Alice's Adventures in Wonderland, The Adventures of Sherlock Holmes;
+~1.49M characters):
+
+| Property | Value |
+|---|---|
+| Architecture | 4 layers · 4 heads · 128-dim · context 128 |
+| Parameters | 817,408 |
+| Tokenizer | character-level, vocab 105 |
+| Steps | 3000 (batch 32), 49.3 s on GPU |
+| Validation loss / perplexity | 1.3174 / 3.73 on Kaggle (1.3127 / 3.72 re-evaluated locally) |
+| Export | `exports/MyOwnAI_export.zip` (9.1 MB) |
+
+Sample output: *"It is a truth universally acknowledged, while the particulars of
+the carriage in which was quite contained..."* — plausible English-like prose, but
+still a tiny character model, not an instruction-following assistant. The earlier
+200-step demo checkpoint (trained on the 6 KB example text) is archived in
+`artifacts/demo_200/`.
+
 ## Train
 
 Start with the bundled demo text, then replace it with your own UTF-8 `.txt` files:
