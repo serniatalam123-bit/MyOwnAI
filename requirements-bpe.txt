@@ -1,0 +1,3 @@
+# Optional: only needed for --tokenizer bpe (byte-level BPE trained locally).
+# The default character tokenizer works without this package.
+tokenizers>=0.15

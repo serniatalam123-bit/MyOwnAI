@@ -1,0 +1,127 @@
+SMOKE-TEST DEMO TEXT
+This file is synthetic sample text for pipeline testing only. It is not a meaningful
+training corpus and the resulting model will not be useful. Replace this file with
+your own UTF-8 text that you own or have permission to use.
+
+The town of Marrow Bay sits at the end of a long road that follows the water.
+Every morning the fishing boats leave before sunrise, and every evening they
+return with their nets heavy and their lamps still burning. The people of the
+town say that the bay has its own weather, and that a clear sky over the hills
+means nothing at all until you have seen the water.
+
+On the first day of spring, a girl named Iona found a brass key on the beach.
+It was warm despite the cold tide, and it had no tag and no number. She put it
+in her pocket and walked along the shingle until she reached the old boathouse,
+where the paint had peeled away from the door in the shape of a map.
+
+The boathouse had been closed for thirty years. Its windows were boarded, its
+roof sagged, and the sign above the door had lost all of its letters except one.
+Iona tried the key in the lock. It turned without a sound.
+
+Inside, the air smelled of tar and salt and old rope. A single rowing boat lay
+on the floor, covered with a canvas sheet. On the wall hung a chart of the bay
+with lines drawn in red ink, and beside the chart someone had written a list of
+names and dates in a careful hand.
+
+Iona did not recognize any of the names. She copied them into her notebook,
+closed the door, and went home for breakfast. Her grandmother was sitting at the
+kitchen table, and when Iona showed her the list, the old woman put down her cup
+and was quiet for a long time.
+
+"Where did you find that?" she asked at last.
+
+"In the boathouse," said Iona. "The key was on the beach."
+
+Her grandmother nodded slowly, as if she had been expecting this for years.
+
+The list was a record of every boat that had left Marrow Bay and never returned.
+There were eleven names, and the last one was written in fresh ink. It belonged
+to a boat called the Selkie, which had sailed out on a calm morning in October
+and had not come back.
+
+That afternoon Iona went to the harbor office and asked about the Selkie. The
+clerk was a thin man with spectacles and a ledger, and he told her that no such
+boat had ever been registered in the town. He was polite about it, but he did
+not look up from his ledger while he spoke.
+
+Iona walked back along the water. The tide was low, and the sand was covered
+with small stones and shells and the ribs of an old wreck. She thought about the
+names on the wall and the fresh ink and the clerk who would not look at her.
+
+At the far end of the beach, where the cliffs began, there was a path that only
+the children used. It climbed through the gorse and ended at a flat rock that
+overlooked the whole bay. Iona sat there until the light changed, and from that
+height she could see the pattern of the currents, brown and green and silver,
+moving like a slow hand across the water.
+
+When she came down, the boathouse door was open again.
+
+This time there was a lamp burning inside, and a man was sitting on the canvas
+sheet with his back to the door. He wore a heavy coat that was wet at the
+shoulders, and he was reading the chart on the wall as if he had never seen it
+before. He did not turn around when Iona stepped inside.
+
+"You found the key," he said.
+
+"I did," said Iona. "Who are you?"
+
+The man stood up. He was taller than anyone she knew, and his face was weathered
+in a way that made it hard to guess his age. He said that his name was Corin and
+that he had been away for a long time, and that he had come back because the bay
+was changing.
+
+"What do you mean, changing?" asked Iona.
+
+"The water is warmer," said Corin. "The fish are moving north. The storms come
+from a different direction every year. The old charts are wrong, and the old
+names are wrong too."
+
+He pointed at the list on the wall. "Eleven boats," he said. "Ten of them went
+down in weather. One of them did not."
+
+Iona looked at the last name on the list. "The Selkie," she said.
+
+Corin nodded. "The Selkie did not sink. It sailed into the fog and came out
+somewhere else. I was on it. I have been trying to get back ever since."
+
+The lamp flickered. Outside, the wind pushed against the boards and the water
+moved under the floor of the boathouse. Iona felt the brass key in her pocket,
+still warm, and she understood that the map on the door had not been painted by
+accident.
+
+"Will you show me?" she asked.
+
+Corin looked at her for a long moment. Then he took the chart down from the wall
+and folded it carefully, and he said that they would need a boat, and a calm
+night, and someone who knew the way through the fog.
+
+The town slept. The harbor lights blinked once and went out. Iona and Corin
+carried the small boat down the shingle and set it on the water, and the brass
+key hung from a cord around Iona's neck, catching the last of the moonlight.
+
+They rowed past the breakwater and past the place where the fishing boats
+anchored, and then the fog came up around them, white and soft and full of
+small sounds. Iona could hear the water against the hull and the creak of the
+oars and, very faintly, the ringing of a bell that had no business being there.
+
+"Keep rowing," said Corin.
+
+The fog thickened. The bell grew louder. And then, all at once, the water
+opened, and they were somewhere else.
+
+The sky was the color of old paper. The bay was gone. In its place was a wide
+river that ran between green hills, and on the far bank stood a town with white
+houses and a clock tower and a market square full of people who were not
+looking at the water.
+
+Corin shipped his oars and let the boat drift.
+
+"Welcome to the other side of the chart," he said.
+
+Iona did not answer. She was watching the clock tower, and she was thinking
+about the list of names, and she was wondering how many of them had stood on
+this bank before her, looking back the way they had come.
+
+The bell rang again, and the town on the river came slowly into focus, and the
+story of Marrow Bay turned, like a boat at the edge of the fog, toward a
+different shore.

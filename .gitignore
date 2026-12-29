@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated artifacts and logs (never commit checkpoints)
+artifacts/
+logs/
+exports/
+*.pt
+*.tmp
+
+# Data: keep the tiny demo, ignore private corpora
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/training.example.txt
+data/processed/*
+!data/processed/.gitkeep

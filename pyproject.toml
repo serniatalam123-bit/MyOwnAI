@@ -1,0 +1,17 @@
+[project]
+name = "myownai"
+version = "1.0.0"
+description = "A tiny decoder-only Transformer trained from scratch on a local corpus."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
