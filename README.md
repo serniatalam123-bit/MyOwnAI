@@ -6,6 +6,7 @@ your own text, then served through a local web UI and a Windows desktop window.
 - All weights start random. No pretrained model, tokenizer, or inference API is used.
 - Training runs locally on CPU, or on a free cloud notebook GPU when one is available.
 - The finished app works fully offline on `127.0.0.1`.
+- Code: <https://github.com/serniatalam123-bit/MyOwnAI>
 
 > **Honest expectations:** this is an educational prototype. A tiny model trained on a
 > small corpus learns local statistical patterns and will produce repetitive, incorrect,
@@ -16,7 +17,7 @@ your own text, then served through a local web UI and a Windows desktop window.
 ## Requirements
 
 - Windows (tested), macOS, or Linux
-- Python 3.11 recommended (3.10+ works)
+- Python 3.12 recommended (3.10+ works)
 - 16 GB RAM is comfortable; CPU-only smoke tests run in seconds
 - No GPU required. CUDA is used automatically when available
 
@@ -52,7 +53,7 @@ folder, which avoids PATH and working-directory problems.
 mkdir MyOwnAI
 cd MyOwnAI
 git init
-py -3.11 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
@@ -231,29 +232,43 @@ python scripts/export_checkpoint.py --checkpoint artifacts/model.pt --out export
 
 The zip contains `model.pt`, `tokenizer.json`, `config.json`, and usage instructions.
 
-## Cloud GPU (Kaggle / Colab)
+## Cloud GPU (Kaggle)
 
 Free GPU quotas, hardware, and session lengths change without notice. Nothing here is
-guaranteed.
+guaranteed. A public run is at
+<https://www.kaggle.com/code/serniatalamthasin/myownai-training>.
 
-1. Create a Kaggle notebook and enable a GPU accelerator if one is offered.
-2. Upload the project folder (or a zip of it) to `/kaggle/working`.
-3. Upload your permitted UTF-8 dataset.
-4. Open `notebooks/kaggle_train.ipynb` and follow its cells:
-   version/GPU check → dependency check → data check → 15-step smoke test →
-   checkpoint → **stop for approval** → longer run → download artifacts.
-5. Download `model.pt` and `tokenizer.json` before the session ends, or copy them to
-   persistent storage.
+`notebooks/kaggle_train.ipynb` is self-contained and reuses this repository's `src/`
+code; it does not fork a second implementation. Run it on Kaggle (GPU accelerator on,
+Internet on) and it will:
 
-The notebook imports the same `src/` code as local training; there is no divergent
-second implementation. If no GPU is available, run the CPU smoke test only and stop
-before any long run.
+1. Check PyTorch and the GPU.
+2. Clone `https://github.com/serniatalam123-bit/MyOwnAI` (or download the repo zip).
+3. Download three public-domain books from Project Gutenberg (~1.5 MB) as the corpus.
+4. Validate the corpus, train a 4-layer / 4-head / 128-dim char model for 3000 steps
+   on the GPU (evaluation every 100 steps, checkpoint every 250 steps).
+5. Generate sample text and export `MyOwnAI_export.zip` from the Kaggle **Output** panel.
+
+Download `MyOwnAI_export.zip` before the session ends, extract `model.pt`, then run
+locally with `python -m app.api --checkpoint model.pt`.
+
+Push a notebook update from the command line (requires `pip install kaggle` and
+`kaggle auth login`):
+
+```powershell
+kaggle kernels push -p <folder with kernel-metadata.json and the notebook> --accelerator NvidiaTeslaT4
+kaggle kernels status serniatalamthasin/myownai-training
+kaggle kernels output serniatalamthasin/myownai-training -p downloads
+```
+
+If the Kaggle account cannot enable Internet, upload the repository as a Kaggle
+dataset and attach it instead of cloning.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
-| `python` opens the Microsoft Store | Use `.\run.ps1` / `run.bat`, or open a **new** PowerShell window (PATH was updated), or use `py -3.11` |
+| `python` opens the Microsoft Store | Use `.\run.ps1` / `run.bat`, or open a **new** PowerShell window (PATH was updated), or reinstall Python 3.12 |
 | `Activate.ps1 cannot be loaded` | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
 | `torch` install is slow or huge | Use the CPU index URL shown above |
 | `CUDA requested but not available` | Use `--device cpu` or `--device auto` |
@@ -276,9 +291,9 @@ before any long run.
 
 ## Tested versions
 
-Python 3.11.9 · torch 2.14.1+cpu · numpy 2.4.6 · fastapi 0.162.0 · uvicorn 0.54.0 ·
-pywebview 6.2.1 · pytest 9.2.0 · httpx 0.28.1 · tokenizers 0.23.3 (optional BPE) —
-Windows 10 21H2 (build 19044), CPU-only.
+Python 3.12.10 · torch 2.16.0+cpu · numpy 2.6.0 · fastapi 0.170.2 · uvicorn 0.58.0 ·
+pywebview 6.2.1 · pytest 9.2.0 · httpx 0.29.0 · tokenizers 1.0.1 (optional BPE) ·
+kaggle 2.2.6 (CLI, cloud only) — Windows 10 21H2 (build 19044), CPU-only.
 
 ## License
 
