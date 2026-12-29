@@ -24,7 +24,7 @@ your own text, then served through a local web UI and a Windows desktop window.
 ## Quick start (Windows PowerShell)
 
 ```powershell
-cd "E:\ex tra\MyOwnAI"
+cd "E:\ex tra\ex tra\MyOwnAI"
 .\.venv\Scripts\Activate.ps1
 python -m pytest -q
 python -m src.train --smoke
