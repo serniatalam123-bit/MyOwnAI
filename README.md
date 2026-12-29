@@ -141,9 +141,11 @@ python -m src.train --data data/raw/mydata.txt --max-steps 500
 ```
 
 What `--smoke` does: 20 steps, evaluation every 5 steps, a checkpoint every 10 steps.
-It proves the pipeline works; it does **not** produce a useful model.
+It proves the pipeline works; it does **not** produce a useful model. Smoke output
+goes to `artifacts/smoke/` so it never overwrites the trained `artifacts/model.pt`;
+pass `--out-dir PATH` to choose another folder.
 
-Outputs in `artifacts/`:
+Outputs in `artifacts/` for a normal training run:
 
 | File | Meaning |
 |------|---------|
@@ -291,12 +293,12 @@ dataset and attach it instead of cloning.
 | Symptom | Fix |
 |---------|-----|
 | `python` opens the Microsoft Store | Use `.\run.ps1` / `run.bat`, or open a **new** PowerShell window (PATH was updated), or reinstall Python 3.12 |
-| `Activate.ps1 cannot be loaded` | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
+| `Activate.ps1` or `run.ps1` cannot be loaded | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, or use `run.bat` (it bypasses the policy for that call) |
 | `torch` install is slow or huge | Use the CPU index URL shown above |
 | `CUDA requested but not available` | Use `--device cpu` or `--device auto` |
 | `training split is too small` | Add more text or lower `--block-size` |
 | Validation loss is `not computed` | The validation split is shorter than one context window; add text |
-| `No checkpoint configured` | Run `.\run.ps1 smoke` first; the app auto-detects `artifacts/model.pt`, or pass `--checkpoint PATH` |
+| `No checkpoint configured` | Train a model (`python -m src.train --max-steps 500` writes `artifacts/model.pt`), or pass `--checkpoint PATH` (a smoke run writes `artifacts/smoke/model.pt`) |
 | Desktop window is blank | Install the WebView2 Runtime (Windows) |
 | Port already in use | Pass `--port 8010` (web) or let the desktop launcher choose a free port |
 

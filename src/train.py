@@ -38,7 +38,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         description="Train MyOwnAI from randomly initialized weights (no pretrained models)."
     )
     parser.add_argument("--data", nargs="+", default=[DEFAULT_DATA], help="UTF-8 text file(s)")
-    parser.add_argument("--out-dir", default=DEFAULT_OUT_DIR)
+    parser.add_argument(
+        "--out-dir",
+        default=None,
+        help="Output directory (default: artifacts, or artifacts/smoke for --smoke)",
+    )
     parser.add_argument("--tokenizer", choices=["char", "bpe"], default="char")
     parser.add_argument("--bpe-vocab-size", type=int, default=512)
     parser.add_argument("--val-fraction", type=float, default=0.1)
@@ -102,6 +106,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         args.checkpoint_interval = min(args.checkpoint_interval, 10)
         args.eval_batches = min(args.eval_batches, 2)
 
+    if args.out_dir is None:
+        args.out_dir = str(Path(DEFAULT_OUT_DIR) / "smoke") if args.smoke else DEFAULT_OUT_DIR
     out_dir = ensure_dir(args.out_dir)
     log_path = Path(args.log_file) if args.log_file else out_dir / "train.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)

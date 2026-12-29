@@ -23,7 +23,7 @@ $Python = Join-Path $Root ".venv\Scripts\python.exe"
 if (-not (Test-Path $Python)) {
     Write-Host "Virtual environment not found: $Python" -ForegroundColor Red
     Write-Host "Create it with:" -ForegroundColor Yellow
-    Write-Host "  py -3.11 -m venv .venv"
+    Write-Host "  python -m venv .venv"
     Write-Host "  .\.venv\Scripts\python.exe -m pip install -r requirements.txt"
     exit 1
 }
